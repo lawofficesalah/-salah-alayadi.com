@@ -375,6 +375,10 @@ html[dir="ltr"] .dv-item:hover{transform:translateX(3px)}
 /* ============================================================ FAQ */
 #faq{background:var(--bg)}
 .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-more{max-width:760px;margin:26px auto 0;text-align:center}
+.faq-more-lnk{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--p);text-decoration:none;padding:6px 4px;border-bottom:1.5px solid transparent;transition:var(--ease)}
+.faq-more-lnk:hover{border-bottom-color:var(--p)}
+html[dir="ltr"] .faq-more-lnk i{transform:scaleX(-1)}
 .faq-item{background:var(--bg2);border:1px solid var(--br);border-radius:var(--r);overflow:hidden;transition:var(--ease)}
 .faq-item.open{border-color:rgba(119,92,114,.38);}
 .faq-q{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;gap:14px;user-select:none}
@@ -867,6 +871,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
       <div class="faq-item rv d1"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">هل تمثلون العملاء أمام هيئات التحكيم التجاري؟</span><span class="en-text">Do you represent clients before commercial arbitration bodies?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، يقدم المكتب خدمات التمثيل والاستشارة في قضايا التحكيم التجاري المحلي والدولي، وإعداد بنود التحكيم ضمن العقود.</span><span class="en-text">Yes, the office provides representation and consultation in local and international commercial arbitration cases, and drafts arbitration clauses within contracts.</span></p></div></div>
       <div class="faq-item rv d2"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">هل تصوغون وتراجعون العقود التجارية والعقارية؟</span><span class="en-text">Do you draft and review commercial and real estate contracts?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، نُعدّ ونراجع مختلف أنواع العقود بصياغة قانونية دقيقة تحفظ حقوق جميع الأطراف وتغلق الثغرات التفسيرية.</span><span class="en-text">Yes, we draft and review various types of contracts with precise legal wording that protects all parties' rights and closes interpretive gaps.</span></p></div></div>
     </div>
+    <div class="faq-more rv"><a href="faq.html" class="faq-more-lnk"><span class="ar-text">عرض الأسئلة الشائعة</span><span class="en-text">View all FAQs</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a></div>
   </div>
 </section>
 
