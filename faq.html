@@ -323,6 +323,8 @@
 <link rel="stylesheet" href="article.css"/>
 <style>
 .container{max-width:900px}
+.hero-p p{max-width:none}
+@media(min-width:701px){html[dir="rtl"] .hero-p p{white-space:nowrap;font-size:min(16px,calc((100vw - 56px)/48))}}
 .faq-tools{margin-top:26px;display:flex;flex-direction:column;gap:16px}
 .search{position:relative}
 .search i{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);color:var(--tx3);font-size:14px}
