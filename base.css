@@ -32,6 +32,13 @@ body{font-family:var(--font);background:var(--bg);color:var(--tx);transition:bac
 h1,h2,h3,h4,.mad-title{font-family:var(--font-h)}
 h1,h2,strong,b{font-weight:700}
 h3,h4{font-weight:500}
+
+/* Text wrap: justified paragraphs, balanced headings, no lone word on the last line */
+p,li{text-align:justify;text-align-last:start}
+.sde,.h-sub,.ssub,.dv-q,.mad-sub,.wy-card p,.faq-more p,footer p{text-align:inherit;text-align-last:auto}
+/* Narrow cards: balanced lines instead of justified, which would open wide gaps */
+.svc-short,.fb-desc,.contact-strip p{text-align:start;text-align-last:auto;text-wrap:balance}
+h1,h2,h3,h4{text-wrap:balance}
 a{text-decoration:none;color:inherit}
 
 /* Language: only the active one is shown */

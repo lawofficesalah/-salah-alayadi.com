@@ -51,7 +51,7 @@ main{padding:44px 0 80px}
 .faq-item p{font-size:15.5px;color:var(--tx2)}
 
 .contact-strip{margin-top:44px;background:var(--card);border:1px solid var(--br);border-radius:var(--rl);padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.contact-strip p{font-size:16px;color:var(--tx2);text-wrap:balance}
+.contact-strip p{font-size:16px;color:var(--tx2)}
 .contact-strip a.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:var(--grad);color:#fff;border-radius:9px;font-size:15.5px;font-weight:500}
 
 .related{margin-top:44px}
