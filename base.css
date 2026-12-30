@@ -1,12 +1,10 @@
 /* Shared by every page: colours, reset, language/theme switching, common controls */
 /* Site fonts: Thmanyah Sans for text, Thmanyah Serif Display for headings */
-@font-face{font-family:'Thmanyah Sans';font-weight:300;font-display:block;src:url(fonts/thmanyahsans-Light.woff2) format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-weight:400;font-display:block;src:url(fonts/thmanyahsans-Regular.woff2) format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-weight:500;font-display:block;src:url(fonts/thmanyahsans-Medium.woff2) format('woff2')}
 @font-face{font-family:'Thmanyah Sans';font-weight:700;font-display:block;src:url(fonts/thmanyahsans-Bold.woff2) format('woff2')}
-@font-face{font-family:'Thmanyah Sans';font-weight:900;font-display:block;src:url(fonts/thmanyahsans-Black.woff2) format('woff2')}
+@font-face{font-family:'Thmanyah Serif Display';font-weight:500;font-display:block;src:url(fonts/thmanyahserifdisplay-Medium.woff2) format('woff2')}
 @font-face{font-family:'Thmanyah Serif Display';font-weight:700;font-display:block;src:url(fonts/thmanyahserifdisplay-Bold.woff2) format('woff2')}
-@font-face{font-family:'Thmanyah Serif Display';font-weight:900;font-display:block;src:url(fonts/thmanyahserifdisplay-Black.woff2) format('woff2')}
 
 :root{
   --p:#775C72; --pl:#9A7A95; --pd:#5A4358;
@@ -30,7 +28,10 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);background:var(--bg);color:var(--tx);transition:background .3s,color .3s}
+/* Weights: 700 main titles, 500 subheadings and controls, 400 text */
 h1,h2,h3,h4,.mad-title{font-family:var(--font-h)}
+h1,h2,strong,b{font-weight:700}
+h3,h4{font-weight:500}
 a{text-decoration:none;color:inherit}
 
 /* Language: only the active one is shown */
@@ -45,9 +46,9 @@ html[dir="ltr"] .flip{transform:scaleX(-1)}
 .logo{display:flex;align-items:center;gap:10px}
 .btn-icon{width:36px;height:36px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;transition:var(--ease)}
 .btn-icon:hover{border-color:var(--pl);color:var(--pl)}
-.btn-icon.btn-lang{width:auto;padding:0 12px;gap:5px;font-size:14px;font-weight:600}
+.btn-icon.btn-lang{width:auto;padding:0 12px;gap:5px;font-size:14px;font-weight:500}
 .bm,.bo{display:inline-flex;align-items:center;gap:8px;border-radius:10px}
-.bm{background:var(--grad);color:#fff;border:none;font-weight:700;cursor:pointer}
+.bm{background:var(--grad);color:#fff;border:none;font-weight:500;cursor:pointer}
 
 /* Visitors who ask their device for less motion */
 @media(prefers-reduced-motion:reduce){

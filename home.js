@@ -12,9 +12,6 @@ function onScroll(){
 window.addEventListener('scroll',onScroll);
 onScroll();
 
-/* Hero BG parallax load */
-window.addEventListener('load',()=>document.querySelector('.hero').classList.add('loaded'));
-
 /* Mobile menu */
 const mm=document.getElementById('mmenu');
 document.getElementById('ham').addEventListener('click',()=>mm.classList.add('open'));
