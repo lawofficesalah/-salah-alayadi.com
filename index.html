@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<script src="head.js"></script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ18634DXK"></script>
@@ -94,462 +95,12 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700&display=block" rel="stylesheet"/>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<style>
-/* ============================================================ VARIABLES */
-:root{
-  --p:#775C72; --pl:#9A7A95; --pd:#5A4358; --gold:#FFFFFF;
-  --nv:#1A0F18; --nv2:#261622;
-  --bg:#F7F3F6; --bg2:#FFFFFF; --card:#FFFFFF;
-  --tx:#1A0F18; --tx2:#4A3A47; --tx3:#8A7A87;
-  --br:#EAE0E8; --sh:rgba(26,15,24,.1); --shp:rgba(119,92,114,.25);
-  --ease:all .3s cubic-bezier(.4,0,.2,1);
-  --r:10px; --rl:18px;
-}
-[data-theme="dark"]{
-  --nv:#090909; --nv2:#101010;
-  --bg:#0C0C0C; --bg2:#131313; --card:#191919;
-  --tx:#E4E4E4; --tx2:#949494; --tx3:#565656;
-  --br:#252525; --sh:rgba(0,0,0,.65); --shp:rgba(119,92,114,.32);
-}
-
-/* ============================================================ RESET */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;overflow-x:hidden;transition:background .3s,color .3s}
-html[lang="en"] body{font-family:'Inter',sans-serif}
-a{text-decoration:none;color:inherit}
-img,video{max-width:100%;display:block}
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--p);border-radius:2px}
-
-/* Lang */
-html[lang="ar"] .en-text,html[lang="ar"] .en-block{display:none!important}
-html[lang="en"] .ar-text,html[lang="en"] .ar-block{display:none!important}
-html[lang="ar"] .ar-text{display:inline}
-html[lang="ar"] .ar-block{display:block}
-html[lang="en"] .en-text{display:inline}
-html[lang="en"] .en-block{display:block}
-
-/* Logo switch */
-.limg{height:46px;width:46px;object-fit:cover;border-radius:50%;flex-shrink:0}
-.limg.dv{display:none}
-[data-theme="dark"] .limg.lv{display:none}
-[data-theme="dark"] .limg.dv{display:block}
-
-.container{max-width:1180px;margin:0 auto;padding:0 24px}
-
-/* ============================================================ HEADER */
-header{position:fixed;inset:0 0 auto;z-index:1000;transition:var(--ease)}
-header.sc{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--br)}
-[data-theme="dark"] header.sc{background:rgba(12,12,12,.97)}
-
-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;max-width:1180px;margin:0 auto;gap:12px}
-
-.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.logo-nm{font-size:17px;font-weight:700;color:#fff;line-height:1.2;transition:var(--ease)}
-.logo-tg{font-size:12px;color:#fff;transition:var(--ease);letter-spacing:.3px}
-header.sc .logo-nm{color:var(--tx)}
-header.sc .logo-tg{color:var(--pl)}
-
-.nl{display:flex;gap:1px;list-style:none}
-.nl a{padding:7px 12px;border-radius:8px;font-size:18.5px;font-weight:500;color:#fff;transition:var(--ease);position:relative}
-header.sc .nl a{color:var(--tx2)}
-.nl a:hover{color:var(--pl);background:rgba(119,92,114,.1)}
-header.sc .nl a:hover{color:var(--p)}
-.nl a.active{color:#fff!important}
-header.sc .nl a.active{color:var(--p)!important}
-.nl a.active::after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:18px;height:2px;background:var(--pl);border-radius:1px}
-
-.nc{display:flex;align-items:center;gap:7px}
-.btn-icon{width:36px;height:36px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:rgba(255,255,255,.82);font-size:16px;cursor:pointer;transition:var(--ease);display:flex;align-items:center;justify-content:center;font-family:inherit}
-header.sc .btn-icon{border-color:var(--br);background:var(--card);color:var(--tx2)}
-.btn-icon:hover{border-color:var(--pl);color:var(--pl)}
-header.sc .btn-icon:hover{border-color:var(--p);color:var(--p)}
-
-.btn-lang{width:auto;padding:0 12px;gap:5px;font-size:14px;font-weight:600}
-
-.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:7px;border:none;background:none}
-.hbg span{width:22px;height:2px;border-radius:1px;background:rgba(255,255,255,.85);display:block;transition:var(--ease)}
-header.sc .hbg span{background:var(--tx)}
-
-.mmenu{display:none;position:fixed;inset:0;background:var(--bg2);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:24px}
-.mmenu.open{display:flex}
-.mmx{position:absolute;top:20px;font-size:24px;cursor:pointer;color:var(--tx3);background:none;border:none}
-html[dir="rtl"] .mmx{right:22px}
-html[dir="ltr"] .mmx{left:22px}
-.mmenu a{font-size:22px;font-weight:600;color:var(--tx);transition:var(--ease)}
-.mmenu a:hover{color:var(--p)}
-
-/* ============================================================ HERO — Madina BG */
-.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
-
-.hero-bg{
-  position:absolute;inset:0;
-  background:url('madina.jpg') center 40%/cover no-repeat;
-  filter:brightness(1.3) saturate(1.05);
-  transform:scale(1.05);
-  transition:transform 8s ease;
-}
-.hero.loaded .hero-bg{transform:scale(1)}
-
-/* layered overlay: light base + brand color tint (kept light so the photo reads bright) */
-.hero-ov{
-  position:absolute;inset:0;
-  background:
-    linear-gradient(to bottom, rgba(26,15,24,.08) 0%, rgba(26,15,24,.22) 40%, rgba(26,15,24,.5) 100%),
-    linear-gradient(135deg, rgba(58,28,58,.22) 0%, transparent 60%);
-}
-
-/* subtle dot grain */
-.hero-grain{
-  position:absolute;inset:0;
-  background-image:radial-gradient(rgba(154,122,149,.1) 1px,transparent 1px);
-  background-size:28px 28px;
-  pointer-events:none;
-}
-
-.h-cnt{position:relative;z-index:2;max-width:840px;margin:0 auto;text-align:center;padding:130px 24px 90px}
-
-.h-logo-wrap{margin:0 auto 18px;width:90px;height:90px;border-radius:50%;overflow:hidden;border:2px solid rgba(154,122,149,.5);}
-.h-logo-wrap img{width:100%;height:100%;object-fit:cover}
-
-.h-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(26,15,24,.4);border:1px solid rgba(223,178,104,.45);color:var(--gold);padding:7px 20px;border-radius:50px;font-size:15px;font-weight:700;margin-bottom:20px;letter-spacing:.8px;}
-
-.hero h1{font-size:clamp(24px,4vw,52px);font-weight:900;color:#fff;line-height:1.15;margin-bottom:8px;}
-.hero h1 .ac{color:var(--gold)}
-.hero h1 .h1-main{white-space:nowrap}
-@media(max-width:600px){.hero h1{font-size:max(20px,5.4vw)}}
-.hero h1 .h1-sub{display:block;font-size:max(15px,.44em);font-weight:700;line-height:1.5;margin-top:10px;opacity:.92}
-.hdv{width:56px;height:3px;background:linear-gradient(90deg,var(--gold),var(--p));margin:16px auto 22px;border-radius:2px}
-.h-sub{font-size:clamp(16px,1.9vw,19px);color:#fff;margin-bottom:40px;font-weight:300;line-height:1.8;text-wrap:balance}
-
-.h-stats{display:flex;justify-content:center;margin-bottom:44px;flex-wrap:wrap}
-.ctr{padding:0 40px;text-align:center;border-inline-end:1px solid rgba(255,255,255,.15)}
-.ctr:last-child{border-inline-end:none}
-.ctr .n{font-size:40px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:4px;}
-.ctr .l{font-size:13px;color:#fff;letter-spacing:.3px;}
-
-.h-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.bm{padding:13px 32px;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border:none;border-radius:10px;font-size:19px;font-weight:700;cursor:pointer;transition:var(--ease);font-family:inherit;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.bm:hover{transform:translateY(-2px);}
-.bo{padding:13px 32px;background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);border-radius:10px;font-size:19px;font-weight:500;cursor:pointer;transition:var(--ease);font-family:inherit;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.bo:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.65);transform:translateY(-2px)}
-
-.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;color:rgba(255,255,255,.28);font-size:12px;z-index:2;animation:bob 2.5s ease-in-out infinite;letter-spacing:.5px;text-transform:uppercase}
-@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
-
-/* ============================================================ SECTIONS */
-section{padding:88px 0}
-.sh{text-align:center;margin-bottom:54px}
-.stg{display:inline-flex;align-items:center;gap:7px;color:var(--p);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
-.stg::before,.stg::after{content:'';width:22px;height:1.5px;background:var(--p)}
-.sti{font-size:clamp(26px,3.6vw,42px);font-weight:800;color:var(--tx);line-height:1.25;margin-bottom:12px;text-wrap:balance}
-.sde{font-size:20px;color:var(--tx2);max-width:520px;margin:0 auto;line-height:1.85;text-wrap:balance}
-
-/* ============================================================ SPECIALISTS */
-.spec{background:linear-gradient(140deg,var(--nv) 0%,var(--nv2) 55%,#4A2E45 100%);padding:68px 0;position:relative;overflow:hidden}
-.spec::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(119,92,114,.12) 1px,transparent 1px);background-size:26px 26px}
-.spec-in{position:relative;z-index:1;text-align:center}
-.sl1,.sl2{font-size:clamp(21px,3.3vw,38px);font-weight:700;color:#fff;line-height:1.3}
-.sl3{font-size:clamp(40px,7.2vw,88px);font-weight:900;color:var(--pl);line-height:1.1;margin-top:4px}
-.sdiv{width:64px;height:3px;background:linear-gradient(90deg,var(--pl),var(--p));margin:20px auto;border-radius:2px}
-.ssub{font-size:clamp(16px,1.7vw,18px);color:#fff;max-width:500px;margin:0 auto 28px;line-height:1.8;text-wrap:balance}
-.s-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 28px;background:rgba(154,122,149,.16);border:1.5px solid rgba(154,122,149,.38);color:#fff;border-radius:9px;font-size:15px;font-weight:600;transition:var(--ease);text-decoration:none}
-.s-cta:hover{background:rgba(154,122,149,.3);transform:translateY(-2px)}
-
-/* ============================================================ VIDEO */
-#video-sec{background:var(--bg2)}
-.v-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.v-text .stg{margin-bottom:10px}
-.v-text h2{font-size:clamp(23px,2.9vw,38px);font-weight:800;color:var(--tx);line-height:1.3;margin-bottom:14px;text-wrap:balance}
-.v-text p{font-size:19px;color:var(--tx2);line-height:1.9;margin-bottom:12px}
-.v-feats{display:flex;flex-direction:column;gap:9px;margin-top:18px}
-.vf{display:flex;align-items:center;gap:10px;font-size:18.5px;color:var(--tx2);font-weight:500}
-.vf i{width:30px;height:30px;background:linear-gradient(135deg,rgba(119,92,114,.12),rgba(119,92,114,.05));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--p);flex-shrink:0}
-
-/* Video Player */
-.vbox{position:relative;border-radius:var(--rl);overflow:hidden;border:1px solid var(--br);background:#000}
-.vbox video{width:100%;display:block;max-height:380px;object-fit:cover}
-.sound-btn{
-  position:absolute;bottom:14px;
-  background:rgba(26,15,24,.7);backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);
-  width:34px;height:34px;border-radius:8px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:15px;cursor:pointer;transition:var(--ease);z-index:3;
-}
-html[dir="rtl"] .sound-btn{left:14px}
-html[dir="ltr"] .sound-btn{right:14px}
-.sound-btn:hover{background:rgba(119,92,114,.7);border-color:var(--pl)}
-
-/* ============================================================ ABOUT */
-#about{background:var(--bg)}
-.ab-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
-
-/* Slideshow */
-.ab-slider{position:relative;border-radius:var(--rl);overflow:hidden;aspect-ratio:3/4;border:1px solid var(--br)}
-.ab-slides{width:100%;height:100%;position:relative}
-.ab-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
-.ab-slide.active{opacity:1;pointer-events:auto}
-.ab-slide img{width:100%;height:100%;object-fit:cover;display:block}
-.ab-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:4}
-.ab-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);border:none;cursor:pointer;transition:var(--ease);padding:0}
-.ab-dot.on{background:#fff;width:20px;border-radius:4px}
-.ab-cnt h2{font-size:clamp(23px,2.9vw,38px);font-weight:800;color:var(--tx);line-height:1.28;margin-bottom:16px;text-wrap:balance}
-.ab-cnt p{font-size:19.5px;color:var(--tx2);line-height:1.9;margin-bottom:13px}
-.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.feat{display:flex;align-items:center;gap:8px;font-size:18.5px;color:var(--tx2);font-weight:500}
-.feat i{color:var(--p);font-size:15px;flex-shrink:0}
-
-/* ============================================================ SERVICES */
-#services{background:var(--bg2)}
-.svc-tabs{display:flex;justify-content:center;gap:7px;margin-bottom:36px;flex-wrap:wrap}
-.stab{padding:8px 20px;border-radius:50px;border:1.5px solid var(--br);background:transparent;font-size:14.5px;font-weight:600;color:var(--tx2);cursor:pointer;transition:var(--ease);font-family:inherit;display:flex;align-items:center;gap:6px}
-.stab:hover{border-color:var(--p);color:var(--p)}
-.stab.on{background:linear-gradient(135deg,var(--p),var(--pd));border-color:transparent;color:#fff;}
-
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.svc-card{background:var(--card);border:1px solid var(--br);border-radius:var(--rl);padding:30px 24px;transition:var(--ease);position:relative;overflow:hidden;cursor:pointer}
-.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pl),var(--p));opacity:0;transition:var(--ease)}
-.svc-card:hover{transform:translateY(-5px);border-color:rgba(119,92,114,.28)}
-.svc-card:hover::before,.svc-card.active::before{opacity:1}
-.svc-card.active{border-color:rgba(119,92,114,.32);}
-
-.svc-ico{width:54px;height:54px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:23px;transition:var(--ease);background:linear-gradient(135deg,rgba(119,92,114,.12),rgba(119,92,114,.05));border:1px solid rgba(119,92,114,.18);color:var(--p)}
-.svc-card:hover .svc-ico{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-color:transparent;}
-.svc-card h3{font-size:21px;font-weight:700;color:var(--tx);margin-bottom:9px;text-wrap:balance}
-.svc-short{font-size:18.5px;color:var(--tx2);line-height:1.75;text-wrap:balance}
-.svc-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:15.5px;font-weight:700;color:var(--p);position:relative;z-index:2}
-.svc-link:hover{color:var(--pd);text-decoration:underline}
-.svc-detail{font-size:18px;color:var(--tx3);line-height:1.75;max-height:0;opacity:0;overflow:hidden;border-top:1px solid transparent;margin-top:0;padding-top:0;transition:max-height .45s cubic-bezier(.4,0,.2,1),opacity .35s ease,margin-top .3s ease,padding-top .3s ease,border-color .3s ease}
-.svc-card.active .svc-detail,.svc-card:hover .svc-detail{max-height:330px;opacity:1;margin-top:10px;padding-top:10px;border-top-color:var(--br)}
-.svc-card.hidden{display:none}
-
-/* ============================================================ DESERVE */
-.deserve{background:var(--bg);padding:76px 0;position:relative;overflow:hidden}
-.deserve::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 140% 70% at 108% -8%,rgba(119,92,114,.06),transparent),radial-gradient(ellipse 100% 100% at -18% 108%,rgba(119,92,114,.04),transparent);pointer-events:none}
-.dv-in{position:relative;z-index:1;max-width:780px;margin:0 auto;text-align:center;padding:0 24px}
-.dv-q{font-size:clamp(20px,2.9vw,32px);font-weight:800;color:var(--tx);line-height:1.5;margin-bottom:32px;text-wrap:balance}
-.dv-q .hl{color:var(--p)}
-.dv-list{display:flex;flex-direction:column;gap:11px;text-align:right;max-width:600px;margin:0 auto 36px}
-html[dir="ltr"] .dv-list{text-align:left}
-.dv-item{display:flex;align-items:center;gap:13px;background:var(--bg2);border:1px solid var(--br);border-inline-start:4px solid var(--p);border-radius:9px;padding:13px 18px;font-size:19.5px;font-weight:600;color:var(--tx);transition:var(--ease)}
-.dv-item:hover{border-inline-start-color:var(--pl);transform:translateX(-3px);}
-html[dir="ltr"] .dv-item:hover{transform:translateX(3px)}
-.dv-item .di{width:36px;height:36px;background:linear-gradient(135deg,rgba(119,92,114,.11),rgba(119,92,114,.04));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--p);flex-shrink:0;transition:var(--ease)}
-.dv-item:hover .di{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff}
-
-/* ============================================================ MADINAH */
-.mad{position:relative;overflow:hidden;padding:0;min-height:480px;display:flex;align-items:center}
-.mad-bg{position:absolute;inset:0;background:url('madina.jpg') center 40%/cover no-repeat;filter:brightness(.85) saturate(.95);transition:transform 7s ease}
-.mad:hover .mad-bg{transform:scale(1.03)}
-.mad-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,15,24,.05) 0%,rgba(26,15,24,.2) 55%,rgba(26,15,24,.55) 100%)}
-.mad-cnt{position:relative;z-index:1;max-width:880px;margin:0 auto;text-align:center;padding:68px 24px}
-.mad-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(26,15,24,.4);border:1px solid rgba(223,178,104,.45);color:var(--gold);padding:7px 18px;border-radius:50px;font-size:14px;font-weight:600;margin-bottom:22px;}
-.mad-title{font-size:clamp(16px,4vw,42px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:12px;white-space:nowrap}
-.mad-title span{color:var(--gold)}
-.mad-sdv{width:54px;height:3px;background:linear-gradient(90deg,var(--gold),var(--p));margin:12px auto;border-radius:2px}
-.mad-sub{font-size:clamp(15px,1.7vw,18px);color:#fff;margin-bottom:32px;text-wrap:balance}
-.mad-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.mad-ci{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px);border-radius:9px;padding:10px 18px;font-size:15px;font-weight:500;color:rgba(255,255,255,.82);transition:var(--ease);text-decoration:none}
-.mad-ci i{color:var(--gold);font-size:16px}
-.mad-ci:hover{background:rgba(119,92,114,.28);border-color:var(--pl);color:#fff;transform:translateY(-2px)}
-
-/* ============================================================ WHY US */
-#why{background:linear-gradient(140deg,var(--nv) 0%,var(--nv2) 55%,#3A2040 100%);position:relative;overflow:hidden}
-#why::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23775C72' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
-#why .sti,#why .sde{color:rgba(255,255,255,.9)}
-#why .stg{color:#fff}
-#why .stg::before,#why .stg::after{background:var(--pl)}
-.wy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;z-index:1}
-.wy-card{background:rgba(255,255,255,.05);border:1px solid rgba(154,122,149,.15);border-radius:var(--rl);padding:30px 18px;text-align:center;transition:var(--ease)}
-.wy-card:hover{background:rgba(255,255,255,.09);border-color:rgba(154,122,149,.4);transform:translateY(-4px)}
-.wy-ico{width:60px;height:60px;background:linear-gradient(135deg,rgba(119,92,114,.2),rgba(119,92,114,.07));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;color:var(--pl);transition:var(--ease)}
-.wy-card:hover .wy-ico{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff}
-.wy-card h3{font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;text-wrap:balance}
-.wy-card p{font-size:18px;color:#fff;line-height:1.75}
-
-/* ============================================================ FAQ */
-#faq{background:var(--bg)}
-.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-.faq-more{max-width:760px;margin:26px auto 0;text-align:center}
-.faq-more-lnk{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--p);text-decoration:none;padding:6px 4px;border-bottom:1.5px solid transparent;transition:var(--ease)}
-.faq-more-lnk:hover{border-bottom-color:var(--p)}
-html[dir="ltr"] .faq-more-lnk i{transform:scaleX(-1)}
-.faq-item{background:var(--bg2);border:1px solid var(--br);border-radius:var(--r);overflow:hidden;transition:var(--ease)}
-.faq-item.open{border-color:rgba(119,92,114,.38);}
-.faq-q{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;gap:14px;user-select:none}
-.faq-q span{font-size:19.5px;font-weight:700;color:var(--tx);line-height:1.4}
-.faq-item.open .faq-q span{color:var(--p)}
-.faq-arr{width:30px;height:30px;border-radius:7px;background:var(--bg);border:1px solid var(--br);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--tx3);flex-shrink:0;transition:var(--ease)}
-.faq-item.open .faq-arr{background:var(--p);border-color:var(--p);color:#fff;transform:rotate(180deg)}
-.faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease}
-.faq-item.open .faq-a{max-height:270px;padding-bottom:16px}
-.faq-a p{font-size:18.5px;color:var(--tx2);line-height:1.85}
-
-/* ============================================================ BOOKING */
-#booking{background:var(--bg)}
-.bk-wrap{max-width:700px;margin:0 auto;background:var(--card);border:1px solid var(--br);border-radius:var(--rl);padding:40px;}
-.bk-form{display:flex;flex-direction:column;gap:16px;margin-top:8px}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fg-{display:flex;flex-direction:column;gap:6px}
-.fg- label{font-size:13.5px;font-weight:700;color:var(--tx2);letter-spacing:.5px;text-transform:uppercase}
-.fg- input,.fg- select,.fg- textarea{width:100%;padding:11px 15px;border:1.5px solid var(--br);border-radius:var(--r);background:var(--bg);color:var(--tx);font-family:inherit;font-size:19px;transition:var(--ease);outline:none;-webkit-appearance:none}
-.fg- input:focus,.fg- select:focus,.fg- textarea:focus{border-color:var(--p);}
-.fg- textarea{resize:vertical;min-height:88px;line-height:1.7}
-.fg- select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23775C72' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-left:36px}
-html[dir="rtl"] .fg- select{background-position:right 14px center;padding-left:15px;padding-right:36px}
-.bk-note{font-size:14.5px;color:var(--tx3);display:flex;align-items:center;gap:7px}
-.bk-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border:none;border-radius:var(--r);font-size:20px;font-weight:700;cursor:pointer;font-family:inherit;transition:var(--ease);display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:.3px}
-.bk-btn:hover{transform:translateY(-2px);}
-@media(max-width:600px){.frow{grid-template-columns:1fr}.bk-wrap{padding:26px 20px}}
-
-/* ============================================================ CONTACT */
-#contact{background:var(--bg2)}
-.ct-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:40px;align-items:start}
-.cinfo{background:var(--card);border:1px solid var(--br);border-radius:var(--rl);padding:34px}
-.cinfo h3{font-size:24px;font-weight:800;margin-bottom:6px;color:var(--tx);text-wrap:balance}
-.ci-desc{font-size:18.5px;color:var(--tx2);margin-bottom:24px;line-height:1.7}
-.ci{display:flex;align-items:flex-start;gap:13px;padding:12px 0;border-bottom:1px solid var(--br)}
-.ci:last-of-type{border-bottom:none}
-.ci-ic{width:40px;height:40px;background:linear-gradient(135deg,rgba(119,92,114,.11),rgba(119,92,114,.04));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--p);flex-shrink:0}
-.ci-tx .lb{font-size:12px;color:var(--tx3);font-weight:600;margin-bottom:2px;text-transform:uppercase;letter-spacing:.6px}
-.ci-tx .vl{font-size:19px;font-weight:600;color:var(--tx);text-wrap:balance}
-.ci-tx{min-width:0}
-.ci-tx .vl.addr{font-size:clamp(16px,3.6vw,19px);display:block;text-wrap:balance}
-.ci-tx .vl a{color:inherit;transition:var(--ease)}
-.ci-tx .vl a:hover{color:var(--p)}
-.soc-sec{margin-top:20px;padding-top:20px;border-top:1px solid var(--br)}
-.soc-tl{font-size:12px;color:var(--tx3);margin-bottom:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
-.soc-lks{display:flex;gap:8px;flex-wrap:wrap}
-.sl{display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:8px;border:1.5px solid var(--br);font-size:14.5px;font-weight:600;color:var(--tx2);transition:var(--ease);text-decoration:none}
-.sl:hover{transform:translateY(-2px);}
-.sl.ig:hover{border-color:#E1306C;color:#E1306C}
-.sl.tw:hover{border-color:#1DA1F2;color:#1DA1F2}
-.sl.lt:hover{border-color:#39E09B;color:#39E09B}
-.sl.sc:hover{border-color:#FFFC00;color:#c9c400}
-.sl.tk:hover{border-color:#000;color:#000}
-[data-theme="dark"] .sl.tk:hover{border-color:#fff;color:#fff}
-.sl.li:hover{border-color:#0A66C2;color:#0A66C2}
-.sl.fb:hover{border-color:#1877F2;color:#1877F2}
-.sl.yt:hover{border-color:#FF0000;color:#FF0000}
-.mwrap{border-radius:var(--rl);overflow:hidden;border:1px solid var(--br);}
-.mwrap iframe{width:100%;height:420px;border:none;display:block}
-.mcta{background:var(--card);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--br);gap:10px}
-.mcta p{font-size:14.5px;color:var(--tx2)}
-.bdir{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:8px;font-size:14.5px;font-weight:600;text-decoration:none;transition:var(--ease);white-space:nowrap;flex-shrink:0}
-.bdir:hover{transform:translateY(-2px);}
-
-/* ============================================================ REVIEWS */
-.rev-sec{margin-top:56px;padding-top:48px;border-top:1px solid var(--br)}
-.rev-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.rev-tt h3{font-size:24px;font-weight:800;color:var(--tx);margin-bottom:6px;text-wrap:balance}
-
-
-
-
-.rev-description{font-size:14px;line-height:1.7;color:var(--tx2)}
-.rev-all{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border:1.5px solid var(--br);border-radius:9px;font-size:15px;font-weight:600;color:var(--tx2);transition:var(--ease);text-decoration:none;white-space:nowrap}
-.rev-all:hover{border-color:var(--p);color:var(--p)}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ============================================================ FOOTER */
-footer{background:var(--nv);color:rgba(255,255,255,.75);padding:52px 0 22px}
-.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;margin-bottom:38px}
-.fb-nm{font-size:18px;font-weight:700;color:#fff;line-height:1.2}
-.fb-tg{font-size:14px;color:#fff;letter-spacing:.3px}
-.fb-desc{font-size:17px;color:#fff;line-height:1.85;margin:11px 0 18px;max-width:255px;text-wrap:balance}
-.fb-sc{display:flex;gap:7px}
-.fb-sc a{width:32px;height:32px;border-radius:7px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);font-size:15px;transition:var(--ease)}
-.fb-sc a:hover{border-color:var(--pl);color:var(--pl);background:rgba(119,92,114,.14)}
-.fc h4{font-size:16.5px;font-weight:700;color:#fff;margin-bottom:15px;letter-spacing:.3px}
-.fc ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-.fc ul li a{font-size:16.5px;color:#fff;transition:var(--ease);display:flex;align-items:center;gap:5px}
-.fc ul li a::before{content:'›';color:var(--pl);font-size:15px}
-.fc ul li a:hover{color:rgba(255,255,255,.85);padding-inline-start:3px}
-.fbtm{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.fbtm p{font-size:15.5px;color:#fff}
-.fbtm .ac{color:#fff}
-
-/* ============================================================ FLOATING ACTION BUTTONS */
-.fbtn-group{position:fixed;z-index:997;display:flex;flex-direction:column;gap:12px;bottom:26px;pointer-events:none}
-html[dir="rtl"] .fbtn-group{left:24px}
-html[dir="ltr"] .fbtn-group{right:24px}
-.fbtn{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;transition:var(--ease);text-decoration:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:auto}
-.fbtn.dragging{cursor:grabbing;transition:none;transform:none!important}
-.fbtn:hover{transform:scale(1.1) translateY(-3px)}
-.fbtn .tip{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.72);color:#fff;padding:5px 10px;border-radius:6px;font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:var(--ease)}
-html[dir="rtl"] .fbtn .tip{left:60px}
-html[dir="ltr"] .fbtn .tip{right:60px}
-.fbtn:hover .tip{opacity:1}
-
-.fbtn-wa{background:#25D366;}
-
-.fbtn-call{background:#25D366;}
-
-/* ============================================================ REVEAL */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
-.rv.in{opacity:1;transform:translateY(0)}
-.rv.rl{transform:translateX(-26px)}
-.rv.rr{transform:translateX(26px)}
-.rv.rl.in,.rv.rr.in{transform:translateX(0)}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-.d4{transition-delay:.32s}.d5{transition-delay:.4s}
-
-/* ============================================================ RESPONSIVE */
-@media(max-width:1024px){
-  .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .wy-grid{grid-template-columns:repeat(2,1fr)}
-  .fg{grid-template-columns:1fr 1fr}
-  .fg>*:first-child{grid-column:1/-1}
-  .v-wrap{grid-template-columns:1fr;gap:32px}
-
-}
-@media(max-width:768px){
-  section{padding:64px 0}
-  .nl{display:none}
-  .hbg{display:flex}
-  .ab-grid{grid-template-columns:1fr;gap:44px}
-  .ct-grid{grid-template-columns:1fr}
-  .svc-grid{grid-template-columns:1fr}
-  .rev-head{flex-direction:column;align-items:flex-start}
-
-
-
-
-  .fg{grid-template-columns:1fr;gap:24px}
-  .fbtm{flex-direction:column;text-align:center}
-  .ctr{padding:0 24px}
-  .mad-row{gap:8px}
-}
-@media(max-width:480px){
-  .wy-grid{grid-template-columns:1fr}
-  .feats{grid-template-columns:1fr}
-  .h-btns{flex-direction:column}
-  .h-btns a{justify-content:center}
-  .mcta{flex-direction:column}
-  .ctr{padding:0 16px}
-}
-</style>
+<link rel="stylesheet" href="base.css"/>
+<link rel="stylesheet" href="home.css"/>
 </head>
 <body>
 
@@ -577,7 +128,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
 
     <div class="nc">
       <button class="btn-icon" id="themeBtn" aria-label="تبديل المظهر" data-al-ar="تبديل المظهر" data-al-en="Toggle theme"><i class="fas fa-moon" id="themeIco"></i></button>
-      <button class="btn-icon btn-lang" id="langBtn"><i class="fas fa-globe"></i><span id="langLbl">EN</span></button>
+      <button class="btn-icon btn-lang" id="langBtn"><i class="fas fa-globe"></i><span class="ar-text">EN</span><span class="en-text">AR</span></button>
       <button class="hbg" id="ham" aria-label="القائمة" data-al-ar="القائمة" data-al-en="Menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -605,7 +156,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
 
     <div class="h-tag"><i class="fas fa-hashtag"></i><span class="ar-text">وجهتك_القانونية_الأولى</span><span class="en-text">Your_First_Legal_Destination</span></div>
 
-    <h1><span class="ar-text"><span class="h1-main">مكتب المُحامي&nbsp;| <span class="ac">صلاح العياضي</span></span><span class="h1-sub">للمحاماة والإستشارات القانونية</span></span><span class="en-text"><span class="h1-main">Salah Aleadhi <span class="ac">Law Office</span></span><span class="h1-sub">Advocacy &amp; Legal Consultancy</span></span></h1>
+    <h1><span class="ar-text"><span class="h1-main">مكتب المُحامي&nbsp;| صلاح العياضي</span><span class="h1-sub">للمحاماة والإستشارات القانونية</span></span><span class="en-text"><span class="h1-main">Salah Aleadhi Law Office</span><span class="h1-sub">Advocacy &amp; Legal Consultancy</span></span></h1>
     <div class="hdv"></div>
     <p class="h-sub"><span class="ar-text">لأنك تستحق الحماية القانونية التي تُمكّنك من إنجاز أعمالك — نحن هنا لدعمك</span><span class="en-text">Because you deserve the legal protection that enables your success — we are here for you</span></p>
 
@@ -617,7 +168,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
 
     <div class="h-btns">
       <a href="https://wa.me/966560064478" target="_blank" rel="noopener noreferrer" class="bm"><i class="fab fa-whatsapp"></i><span class="ar-text">تواصل الآن</span><span class="en-text">Contact Now</span></a>
-      <a href="#services" class="bo"><span class="ar-text">خدماتنا القانونية</span><span class="en-text">Our Services</span><i class="fas fa-arrow-left" id="heroArrow"></i></a>
+      <a href="#services" class="bo"><span class="ar-text">خدماتنا القانونية</span><span class="en-text">Our Services</span><i class="fas fa-arrow-left flip"></i></a>
     </div>
   </div>
 
@@ -661,7 +212,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
           <video id="officeVideo" muted loop playsinline preload="none">
             <source src="hero-video.mp4" type="video/mp4"/>
           </video>
-          <button class="sound-btn" id="soundBtn" onclick="toggleSound()" title="تشغيل/إيقاف الصوت" data-al-ar="تشغيل/إيقاف الصوت" data-al-en="Toggle sound">
+          <button class="sound-btn" id="soundBtn" title="تشغيل/إيقاف الصوت" data-al-ar="تشغيل/إيقاف الصوت" data-al-en="Toggle sound">
             <i class="fas fa-volume-xmark" id="soundIco"></i>
           </button>
         </div>
@@ -731,7 +282,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
         <div class="svc-ico"><i class="fas fa-building-columns"></i></div>
         <h3><span class="ar-text">التقاضي والترافع</span><span class="en-text">Litigation & Advocacy</span></h3>
         <p class="svc-short"><span class="ar-text">تمثيل قانوني احترافي أمام المحاكم الجزائية والمدنية والتجارية والإدارية على مختلف&nbsp;درجاتها.</span><span class="en-text">Professional legal representation before criminal, civil, commercial and administrative courts at all&nbsp;levels.</span></p>
-        <a href="criminal-defense.html" class="svc-link" onclick="event.stopPropagation()"><span class="ar-text">تفاصيل الرد والمرافعة بالقضايا الجنائية</span><span class="en-text">Criminal Defense: Response &amp; Pleading</span><i class="fas fa-arrow-left ar-text"></i><i class="fas fa-arrow-right en-text"></i></a>
+        <a href="criminal-defense.html" class="svc-link"><span class="ar-text">تفاصيل الرد والمرافعة بالقضايا الجنائية</span><span class="en-text">Criminal Defense: Response &amp; Pleading</span><i class="fas fa-arrow-left flip"></i></a>
         <div class="svc-detail"><span class="ar-text">يشمل إعداد المذكرات القانونية المدروسة وصياغة اللوائح الاحتجاجية والردود القانونية، وتمثيل الموكّل في جميع جلسات المحاكمة حتى صدور الحكم النهائي.</span><span class="en-text">Includes preparing well-studied legal briefs, drafting legal responses, and representing clients in all court sessions until the final verdict.</span></div>
       </div>
 
@@ -739,7 +290,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
         <div class="svc-ico"><i class="fas fa-briefcase"></i></div>
         <h3><span class="ar-text">قانون الشركات والأعمال</span><span class="en-text">Corporate & Business Law</span></h3>
         <p class="svc-short"><span class="ar-text">تأسيس الكيانات التجارية وصياغة العقود ومراجعة اتفاقيات الاستثمار والتقاضي&nbsp;التجاري.</span><span class="en-text">Establishing commercial entities, drafting contracts, reviewing investment agreements and commercial&nbsp;litigation.</span></p>
-        <a href="corporate-law.html" class="svc-link" onclick="event.stopPropagation()"><span class="ar-text">تفاصيل تأسيس الشركات</span><span class="en-text">Company Formation Details</span><i class="fas fa-arrow-left ar-text"></i><i class="fas fa-arrow-right en-text"></i></a>
+        <a href="corporate-law.html" class="svc-link"><span class="ar-text">تفاصيل تأسيس الشركات</span><span class="en-text">Company Formation Details</span><i class="fas fa-arrow-left flip"></i></a>
         <div class="svc-detail"><span class="ar-text">يشمل تأسيس الشركات بجميع أشكالها القانونية وصياغة اتفاقيات المساهمين وعقود الشراكة ومراجعة الاتفاقيات التجارية.</span><span class="en-text">Includes establishing companies of all legal forms, drafting shareholder agreements and reviewing commercial agreements for compliance with Saudi law.</span></div>
       </div>
 
@@ -747,7 +298,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
         <div class="svc-ico"><i class="fas fa-landmark"></i></div>
         <h3><span class="ar-text">قضايا العقارات</span><span class="en-text">Real Estate Law</span></h3>
         <p class="svc-short"><span class="ar-text">معالجة النزاعات العقارية وتوثيق عقود البيع والإيجار وتسجيل الملكيات ونزاعات&nbsp;التطوير.</span><span class="en-text">Handling real estate disputes, documenting sale and lease contracts, and property&nbsp;registration.</span></p>
-        <a href="real-estate-law.html" class="svc-link" onclick="event.stopPropagation()"><span class="ar-text">تفاصيل قضايا العقارات</span><span class="en-text">Real Estate Law Details</span><i class="fas fa-arrow-left ar-text"></i><i class="fas fa-arrow-right en-text"></i></a>
+        <a href="real-estate-law.html" class="svc-link"><span class="ar-text">تفاصيل قضايا العقارات</span><span class="en-text">Real Estate Law Details</span><i class="fas fa-arrow-left flip"></i></a>
         <div class="svc-detail"><span class="ar-text">يشمل تمثيل الموكلين في قضايا الاستحقاق العقاري وإزالة الشيوع والتعويضات العقارية وتوثيق عقود البيع والشراء والإيجار.</span><span class="en-text">Includes representing clients in property entitlement, partition of co-ownership, real estate compensation, and documenting sale, purchase and lease contracts.</span></div>
       </div>
 
@@ -755,7 +306,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
         <div class="svc-ico"><i class="fas fa-people-roof"></i></div>
         <h3><span class="ar-text">الأحوال الشخصية والأسرة</span><span class="en-text">Personal Status & Family</span></h3>
         <p class="svc-short"><span class="ar-text">رعاية القضايا الأسرية الحساسة بسرية تامة: الطلاق والحضانة والنفقة والإرث وإثبات&nbsp;النسب.</span><span class="en-text">Handling sensitive family matters with full confidentiality: divorce, custody, alimony, inheritance and&nbsp;paternity.</span></p>
-        <a href="family-law.html" class="svc-link" onclick="event.stopPropagation()"><span class="ar-text">تفاصيل الأحوال الشخصية</span><span class="en-text">Family Law Details</span><i class="fas fa-arrow-left ar-text"></i><i class="fas fa-arrow-right en-text"></i></a>
+        <a href="family-law.html" class="svc-link"><span class="ar-text">تفاصيل الأحوال الشخصية</span><span class="en-text">Family Law Details</span><i class="fas fa-arrow-left flip"></i></a>
         <div class="svc-detail"><span class="ar-text">تُعالَج هذه القضايا بأعلى درجات الاحترافية والخصوصية مع التمثيل الكامل للموكل أمام محاكم الأحوال الشخصية في جميع مراحل التقاضي.</span><span class="en-text">Handled with the highest professionalism and privacy, with full client representation before the Personal Status Courts at all litigation stages.</span></div>
       </div>
 
@@ -763,7 +314,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
         <div class="svc-ico"><i class="fas fa-file-signature"></i></div>
         <h3><span class="ar-text">صياغة العقود والاتفاقيات</span><span class="en-text">Contract Drafting & Review</span></h3>
         <p class="svc-short"><span class="ar-text">إعداد ومراجعة العقود التجارية والمدنية وعقود العمل بصياغة قانونية دقيقة&nbsp;ومحكمة.</span><span class="en-text">Preparing and reviewing commercial, civil and employment contracts with precise legal&nbsp;drafting.</span></p>
-        <a href="contract-drafting.html" class="svc-link" onclick="event.stopPropagation()"><span class="ar-text">تفاصيل صياغة العقود</span><span class="en-text">Contract Drafting Details</span><i class="fas fa-arrow-left ar-text"></i><i class="fas fa-arrow-right en-text"></i></a>
+        <a href="contract-drafting.html" class="svc-link"><span class="ar-text">تفاصيل صياغة العقود</span><span class="en-text">Contract Drafting Details</span><i class="fas fa-arrow-left flip"></i></a>
         <div class="svc-detail"><span class="ar-text">يُعدّ المكتب العقود بصياغة متخصصة تُحدّد حقوق والتزامات كل طرف وتُغلق الثغرات التفسيرية وتُرسي آليات فعّالة لحلّ النزاعات.</span><span class="en-text">Contracts drafted with specialized language that defines rights and obligations, closes interpretive gaps, and establishes effective dispute resolution mechanisms.</span></div>
       </div>
 
@@ -771,7 +322,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
         <div class="svc-ico"><i class="fas fa-scale-balanced"></i></div>
         <h3><span class="ar-text">التحكيم وحل النزاعات</span><span class="en-text">Arbitration & Dispute Resolution</span></h3>
         <p class="svc-short"><span class="ar-text">تمثيل الأطراف أمام هيئات التحكيم المحلية والدولية وإجراءات الوساطة لتحقيق تسويات&nbsp;عادلة.</span><span class="en-text">Representing parties before local and international arbitration bodies and mediation&nbsp;proceedings.</span></p>
-        <a href="arbitration.html" class="svc-link" onclick="event.stopPropagation()"><span class="ar-text">تفاصيل التحكيم وحل النزاعات</span><span class="en-text">Arbitration Details</span><i class="fas fa-arrow-left ar-text"></i><i class="fas fa-arrow-right en-text"></i></a>
+        <a href="arbitration.html" class="svc-link"><span class="ar-text">تفاصيل التحكيم وحل النزاعات</span><span class="en-text">Arbitration Details</span><i class="fas fa-arrow-left flip"></i></a>
         <div class="svc-detail"><span class="ar-text">يختصر التحكيم والوساطة الوقت والتكلفة مقارنةً بالتقاضي التقليدي؛ يتولى المكتب تمثيل موكّليه في جميع مراحل إجراءات التحكيم وفق نظام التحكيم السعودي.</span><span class="en-text">Arbitration reduces time and cost vs traditional litigation; the office represents clients in all arbitration stages per Saudi arbitration law.</span></div>
       </div>
 
@@ -779,7 +330,7 @@ html[dir="ltr"] .fbtn .tip{right:60px}
         <div class="svc-ico"><i class="fas fa-user-tie"></i></div>
         <h3><span class="ar-text">قانون العمل والعمال</span><span class="en-text">Labor &amp; Employment Law</span></h3>
         <p class="svc-short"><span class="ar-text">استشارة وتمثيل قانوني لأصحاب العمل والعمال في عقود العمل والنزاعات&nbsp;العمالية.</span><span class="en-text">Legal consultation and representation for employers and employees in employment contracts and labor&nbsp;disputes.</span></p>
-        <a href="labor-law.html" class="svc-link" onclick="event.stopPropagation()"><span class="ar-text">تفاصيل قانون العمل والعمال</span><span class="en-text">Labor Law Details</span><i class="fas fa-arrow-left ar-text"></i><i class="fas fa-arrow-right en-text"></i></a>
+        <a href="labor-law.html" class="svc-link"><span class="ar-text">تفاصيل قانون العمل والعمال</span><span class="en-text">Labor Law Details</span><i class="fas fa-arrow-left flip"></i></a>
         <div class="svc-detail"><span class="ar-text">يشمل التمثيل في النزاعات العمالية من التسوية الودية وحتى المحكمة العمالية، ومراجعة عقود العمل والاستشارة حول ضوابط الإعلان عن الوظائف وإجراء المقابلات.</span><span class="en-text">Includes representation in labor disputes from amicable settlement through the labor court, employment contract review, and consultation on job-posting and interview regulations.</span></div>
       </div>
     </div>
@@ -862,16 +413,16 @@ html[dir="ltr"] .fbtn .tip{right:60px}
       <p class="sde"><span class="ar-text">إجابات على أبرز التساؤلات القانونية التي يطرحها عملاؤنا</span><span class="en-text">Answers to the most common legal questions asked by our clients</span></p>
     </div>
     <div class="faq-list">
-      <div class="faq-item rv"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">كيف يمكنني حجز استشارة قانونية مع المكتب؟</span><span class="en-text">How can I book a legal consultation?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">يمكنك التواصل مع المكتب مباشرةً عبر الواتساب أو الهاتف أو البريد الإلكتروني لتحديد موعد الاستشارة.</span><span class="en-text">Contact the office via WhatsApp, phone, or email to schedule a consultation.</span></p></div></div>
-      <div class="faq-item rv d1"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">هل يقدم المكتب خدماته لجميع مناطق المملكة؟</span><span class="en-text">Does the office serve all regions of Saudi Arabia?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، يقدم المكتب خدماته في جميع مناطق المملكة، سواء بالتمثيل المباشر أمام المحاكم أو من خلال الاستشارات القانونية عن بُعد.</span><span class="en-text">Yes, the office serves clients across all Saudi regions through direct court representation or remote legal consultations.</span></p></div></div>
-      <div class="faq-item rv d2"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">ما مدى سرية المعلومات التي أشاركها مع المكتب؟</span><span class="en-text">How confidential is my shared information?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">السرية ركيزةٌ أساسية في عمل المكتب؛ جميع المعلومات المشتركة تُحفظ بأعلى درجات الأمان والخصوصية وفق الالتزامات الأخلاقية والمهنية.</span><span class="en-text">Confidentiality is fundamental; all shared information is kept with the highest security and privacy per ethical and professional obligations.</span></p></div></div>
-      <div class="faq-item rv d3"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">كم تستغرق القضية القانونية حتى يصدر فيها حكم؟</span><span class="en-text">How long does a legal case take?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">تتفاوت مدة القضايا بحسب طبيعتها ودرجة تعقيدها. يعمل المكتب على إنجازها في أقصر مدة مع المحافظة على جودة التمثيل القانوني.</span><span class="en-text">Case duration varies by nature and complexity. The office works to resolve cases as quickly as possible while maintaining quality representation.</span></p></div></div>
-      <div class="faq-item rv d4"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">هل يمكن للمكتب مساعدتي في تأسيس شركة؟</span><span class="en-text">Can the office help me establish a company?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">بالتأكيد؛ يتخصص المكتب في تأسيس الشركات بجميع أشكالها القانونية وإعداد العقود التأسيسية وتسجيل الكيانات التجارية لدى الجهات المختصة.</span><span class="en-text">Absolutely; the office specializes in establishing companies of all legal forms, preparing incorporation documents and registering entities with relevant authorities.</span></p></div></div>
-      <div class="faq-item rv d5"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">هل تتابعون قضايا الأحوال الشخصية والطلاق والحضانة؟</span><span class="en-text">Do you handle personal status, divorce, and custody cases?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، نتولى قضايا الطلاق والحضانة والنفقة وسائر قضايا الأحوال الشخصية من الاستشارة الأولى وحتى صدور الحكم، بسرية تامة.</span><span class="en-text">Yes, we handle divorce, custody, alimony and all personal status matters from the first consultation through the final ruling, with complete confidentiality.</span></p></div></div>
-      <div class="faq-item rv d1"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">هل تمثلون العملاء أمام هيئات التحكيم التجاري؟</span><span class="en-text">Do you represent clients before commercial arbitration bodies?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، يقدم المكتب خدمات التمثيل والاستشارة في قضايا التحكيم التجاري المحلي والدولي، وإعداد بنود التحكيم ضمن العقود.</span><span class="en-text">Yes, the office provides representation and consultation in local and international commercial arbitration cases, and drafts arbitration clauses within contracts.</span></p></div></div>
-      <div class="faq-item rv d2"><div class="faq-q" onclick="tFaq(this)"><span class="ar-text">هل تصوغون وتراجعون العقود التجارية والعقارية؟</span><span class="en-text">Do you draft and review commercial and real estate contracts?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، نُعدّ ونراجع مختلف أنواع العقود بصياغة قانونية دقيقة تحفظ حقوق جميع الأطراف وتغلق الثغرات التفسيرية.</span><span class="en-text">Yes, we draft and review various types of contracts with precise legal wording that protects all parties' rights and closes interpretive gaps.</span></p></div></div>
+      <div class="faq-item rv"><div class="faq-q"><span class="ar-text">كيف يمكنني حجز استشارة قانونية مع المكتب؟</span><span class="en-text">How can I book a legal consultation?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">يمكنك التواصل مع المكتب مباشرةً عبر الواتساب أو الهاتف أو البريد الإلكتروني لتحديد موعد الاستشارة.</span><span class="en-text">Contact the office via WhatsApp, phone, or email to schedule a consultation.</span></p></div></div>
+      <div class="faq-item rv d1"><div class="faq-q"><span class="ar-text">هل يقدم المكتب خدماته لجميع مناطق المملكة؟</span><span class="en-text">Does the office serve all regions of Saudi Arabia?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، يقدم المكتب خدماته في جميع مناطق المملكة، سواء بالتمثيل المباشر أمام المحاكم أو من خلال الاستشارات القانونية عن بُعد.</span><span class="en-text">Yes, the office serves clients across all Saudi regions through direct court representation or remote legal consultations.</span></p></div></div>
+      <div class="faq-item rv d2"><div class="faq-q"><span class="ar-text">ما مدى سرية المعلومات التي أشاركها مع المكتب؟</span><span class="en-text">How confidential is my shared information?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">السرية ركيزةٌ أساسية في عمل المكتب؛ جميع المعلومات المشتركة تُحفظ بأعلى درجات الأمان والخصوصية وفق الالتزامات الأخلاقية والمهنية.</span><span class="en-text">Confidentiality is fundamental; all shared information is kept with the highest security and privacy per ethical and professional obligations.</span></p></div></div>
+      <div class="faq-item rv d3"><div class="faq-q"><span class="ar-text">كم تستغرق القضية القانونية حتى يصدر فيها حكم؟</span><span class="en-text">How long does a legal case take?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">تتفاوت مدة القضايا بحسب طبيعتها ودرجة تعقيدها. يعمل المكتب على إنجازها في أقصر مدة مع المحافظة على جودة التمثيل القانوني.</span><span class="en-text">Case duration varies by nature and complexity. The office works to resolve cases as quickly as possible while maintaining quality representation.</span></p></div></div>
+      <div class="faq-item rv d4"><div class="faq-q"><span class="ar-text">هل يمكن للمكتب مساعدتي في تأسيس شركة؟</span><span class="en-text">Can the office help me establish a company?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">بالتأكيد؛ يتخصص المكتب في تأسيس الشركات بجميع أشكالها القانونية وإعداد العقود التأسيسية وتسجيل الكيانات التجارية لدى الجهات المختصة.</span><span class="en-text">Absolutely; the office specializes in establishing companies of all legal forms, preparing incorporation documents and registering entities with relevant authorities.</span></p></div></div>
+      <div class="faq-item rv d5"><div class="faq-q"><span class="ar-text">هل تتابعون قضايا الأحوال الشخصية والطلاق والحضانة؟</span><span class="en-text">Do you handle personal status, divorce, and custody cases?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، نتولى قضايا الطلاق والحضانة والنفقة وسائر قضايا الأحوال الشخصية من الاستشارة الأولى وحتى صدور الحكم، بسرية تامة.</span><span class="en-text">Yes, we handle divorce, custody, alimony and all personal status matters from the first consultation through the final ruling, with complete confidentiality.</span></p></div></div>
+      <div class="faq-item rv d1"><div class="faq-q"><span class="ar-text">هل تمثلون العملاء أمام هيئات التحكيم التجاري؟</span><span class="en-text">Do you represent clients before commercial arbitration bodies?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، يقدم المكتب خدمات التمثيل والاستشارة في قضايا التحكيم التجاري المحلي والدولي، وإعداد بنود التحكيم ضمن العقود.</span><span class="en-text">Yes, the office provides representation and consultation in local and international commercial arbitration cases, and drafts arbitration clauses within contracts.</span></p></div></div>
+      <div class="faq-item rv d2"><div class="faq-q"><span class="ar-text">هل تصوغون وتراجعون العقود التجارية والعقارية؟</span><span class="en-text">Do you draft and review commercial and real estate contracts?</span><div class="faq-arr"><i class="fas fa-chevron-down"></i></div></div><div class="faq-a"><p><span class="ar-text">نعم، نُعدّ ونراجع مختلف أنواع العقود بصياغة قانونية دقيقة تحفظ حقوق جميع الأطراف وتغلق الثغرات التفسيرية.</span><span class="en-text">Yes, we draft and review various types of contracts with precise legal wording that protects all parties' rights and closes interpretive gaps.</span></p></div></div>
     </div>
-    <div class="faq-more rv"><a href="faq.html" class="faq-more-lnk"><span class="ar-text">عرض الأسئلة الشائعة</span><span class="en-text">View all FAQs</span><i class="fas fa-arrow-left" aria-hidden="true"></i></a></div>
+    <div class="faq-more rv"><a href="faq.html" class="faq-more-lnk"><span class="ar-text">عرض الأسئلة الشائعة</span><span class="en-text">View all FAQs</span><i class="fas fa-arrow-left flip" aria-hidden="true"></i></a></div>
   </div>
 </section>
 
@@ -1023,219 +574,25 @@ html[dir="ltr"] .fbtn .tip{right:60px}
       </div>
     </div>
     <div class="fbtm">
-      <p><span class="ar-text">© <span class="cyear">2025</span> مكتب المحامي <span class="ac">صلاح العياضي</span>. جميع الحقوق محفوظة.</span><span class="en-text">© <span class="cyear">2025</span> <span class="ac">Salah Aleadhi</span> Law Office. All rights reserved.</span> · <a href="privacy.html" style="color:inherit;text-decoration:underline"><span class="ar-text">سياسة الخصوصية</span><span class="en-text">Privacy Policy</span></a></p>
+      <p><span class="ar-text">© <span class="cyear">2026</span> مكتب المحامي صلاح العياضي. جميع الحقوق محفوظة.</span><span class="en-text">© <span class="cyear">2026</span> Salah Aleadhi Law Office. All rights reserved.</span> · <a href="privacy.html" style="color:inherit;text-decoration:underline"><span class="ar-text">سياسة الخصوصية</span><span class="en-text">Privacy Policy</span></a></p>
       <p><i class="fas fa-map-marker-alt" style="color:var(--pl);margin-inline-end:4px"></i><span class="ar-text">المدينة المنورة، المملكة العربية السعودية</span><span class="en-text">Madinah, Saudi Arabia</span></p>
     </div>
   </div>
 </footer>
 
 <div class="fbtn-group">
-<a href="tel:+966560064478" class="fbtn fbtn-call" draggable="false" aria-label="اتصال مباشر" data-al-ar="اتصال مباشر" data-al-en="Direct Call">
+<a href="tel:+966560064478" class="fbtn" draggable="false" aria-label="اتصال مباشر" data-al-ar="اتصال مباشر" data-al-en="Direct Call">
   <i class="fas fa-phone"></i>
   <span class="tip"><span class="ar-text">اتصال مباشر</span><span class="en-text">Direct Call</span></span>
 </a>
-<a href="https://wa.me/966560064478" target="_blank" rel="noopener noreferrer" class="fbtn fbtn-wa" draggable="false" aria-label="WhatsApp">
+<a href="https://wa.me/966560064478" target="_blank" rel="noopener noreferrer" class="fbtn" draggable="false" aria-label="WhatsApp">
   <i class="fab fa-whatsapp"></i>
   <span class="tip"><span class="ar-text">تواصل واتساب</span><span class="en-text">WhatsApp</span></span>
 </a>
 </div>
 
 <!-- ═══════════════ JS ═══════════════ -->
-<script>
-const html=document.documentElement;
-
-/* Theme */
-const themeBtn=document.getElementById('themeBtn');
-const themeIco=document.getElementById('themeIco');
-function applyTheme(t){t==='dark'?html.setAttribute('data-theme','dark'):html.removeAttribute('data-theme');themeIco.className=t==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('theme',t)}
-applyTheme(localStorage.getItem('theme')||'light');
-themeBtn.addEventListener('click',()=>applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
-
-/* Language */
-const langBtn=document.getElementById('langBtn');
-const langLbl=document.getElementById('langLbl');
-let lang=localStorage.getItem('lang')||'ar';
-function applyLang(l){html.setAttribute('lang',l);html.setAttribute('dir',l==='ar'?'rtl':'ltr');langLbl.textContent=l==='ar'?'EN':'AR';lang=l;localStorage.setItem('lang',l);const a=document.getElementById('heroArrow');if(a)a.className=l==='ar'?'fas fa-arrow-left':'fas fa-arrow-right';
-  document.querySelectorAll('[data-ph-ar]').forEach(el=>{el.placeholder=l==='ar'?el.dataset.phAr:el.dataset.phEn});
-  document.querySelectorAll('option[data-ar]').forEach(el=>{el.textContent=l==='ar'?el.dataset.ar:el.dataset.en});
-  document.querySelectorAll('[data-al-ar]').forEach(el=>{const v=l==='ar'?el.dataset.alAr:el.dataset.alEn;if(el.hasAttribute('aria-label'))el.setAttribute('aria-label',v);if(el.hasAttribute('title'))el.setAttribute('title',v)});
-}
-applyLang(lang);
-langBtn.addEventListener('click',()=>applyLang(lang==='ar'?'en':'ar'));
-
-/* Navbar */
-const hdr=document.getElementById('hdr');
-const navAs=document.querySelectorAll('.na');
-window.addEventListener('scroll',()=>{
-  hdr.classList.toggle('sc',window.scrollY>60);
-  let cur='home';
-  document.querySelectorAll('#home,#about,#video-sec,#services,#faq,#booking,#contact').forEach(s=>{if(window.scrollY>=s.offsetTop-140)cur=s.id});
-  navAs.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active')});
-});
-
-/* Auto-updating copyright year */
-document.querySelectorAll('.cyear').forEach(el=>el.textContent=new Date().getFullYear());
-
-/* Hero BG parallax load */
-window.addEventListener('load',()=>document.querySelector('.hero').classList.add('loaded'));
-
-/* Mobile menu */
-const mm=document.getElementById('mmenu');
-document.getElementById('ham').addEventListener('click',()=>mm.classList.add('open'));
-document.getElementById('mmx').addEventListener('click',()=>mm.classList.remove('open'));
-document.querySelectorAll('.ml').forEach(l=>l.addEventListener('click',()=>mm.classList.remove('open')));
-
-/* Smooth scroll */
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const t=document.querySelector(a.getAttribute('href'));
-    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
-  });
-});
-
-/* Counters */
-function countUp(el){
-  const target=+el.dataset.target,suffix=el.dataset.suffix||'';
-  let c=0;const step=Math.ceil(target/55);
-  const id=setInterval(()=>{c=Math.min(c+step,target);el.textContent=c+suffix;if(c>=target)clearInterval(id);},22);
-}
-const cObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){countUp(x.target);cObs.unobserve(x.target);}});},{threshold:.5});
-document.querySelectorAll('.ctr .n[data-target]').forEach(el=>cObs.observe(el));
-
-/* Scroll Reveal */
-const rvObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rvObs.unobserve(x.target);}});},{threshold:.07});
-document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
-
-/* Service tabs */
-document.querySelectorAll('.stab').forEach(tab=>{
-  tab.addEventListener('click',()=>{
-    document.querySelectorAll('.stab').forEach(t=>t.classList.remove('on'));
-    tab.classList.add('on');
-    const f=tab.dataset.filter;
-    document.querySelectorAll('.svc-card').forEach(c=>{
-      c.classList.toggle('hidden',f!=='all'&&!c.dataset.cat.includes(f));
-    });
-  });
-});
-
-/* Service card click expand */
-document.querySelectorAll('.svc-card').forEach(card=>{
-  card.addEventListener('click',()=>card.classList.toggle('active'));
-});
-
-/* FAQ */
-function tFaq(btn){
-  const item=btn.closest('.faq-item'),was=item.classList.contains('open');
-  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
-  if(!was)item.classList.add('open');
-}
-
-/* About Slideshow — 2s auto-cycle */
-(function(){
-  const slides=document.querySelectorAll('.ab-slide');
-  const dots=document.querySelectorAll('.ab-dot');
-  let cur=0,timer;
-  function goTo(n){
-    slides[cur].classList.remove('active');
-    dots[cur].classList.remove('on');
-    cur=(n+slides.length)%slides.length;
-    slides[cur].classList.add('active');
-    dots[cur].classList.add('on');
-  }
-  function next(){goTo(cur+1)}
-  function startTimer(){timer=setInterval(next,4000)}
-  function resetTimer(){clearInterval(timer);startTimer()}
-  dots.forEach(d=>d.addEventListener('click',()=>{goTo(+d.dataset.i);resetTimer()}));
-  startTimer();
-})();
-
-/* Booking Form → WhatsApp */
-document.getElementById('bkForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  const name=document.getElementById('bkName').value.trim();
-  const phone=document.getElementById('bkPhone').value.trim();
-  const msg=document.getElementById('bkMsg').value.trim();
-  const isAr=document.documentElement.lang==='ar';
-  const typeSelect=document.getElementById('bkType');
-  const type=typeSelect.value?typeSelect.selectedOptions[0].textContent:(isAr?'غير محدد':'Not specified');
-  if(!name||!phone){
-    alert(isAr?'يرجى إدخال الاسم ورقم الجوال على الأقل.':'Please enter your name and phone number.');
-    return;
-  }
-  const txt=isAr
-    ?`السلام عليكم،\n\n📋 *طلب استشارة قانونية*\n\n👤 الاسم: ${name}\n📞 الجوال: ${phone}\n⚖️ نوع الاستشارة: ${type}${msg?'\n📝 ملخص: '+msg:''}\n\nأرجو التواصل لتحديد الموعد المناسب. شكراً.`
-    :`Hello,\n\n📋 *Legal Consultation Request*\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n⚖️ Type: ${type}${msg?'\n📝 Details: '+msg:''}\n\nPlease contact me to schedule an appointment. Thank you.`;
-  window.open('https://wa.me/966560064478?text='+encodeURIComponent(txt),'_blank');
-});
-
-/* Video — autoplay muted, sound toggle */
-const vid=document.getElementById('officeVideo');
-const soundBtn=document.getElementById('soundBtn');
-const soundIco=document.getElementById('soundIco');
-function toggleSound(){
-  vid.muted=!vid.muted;
-  soundIco.className=vid.muted?'fas fa-volume-xmark':'fas fa-volume-high';
-}
-/* defer loading/playing the video until its section is actually visible, to avoid wasting bandwidth on page load */
-const vidObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){vid.play().catch(()=>{});vidObs.unobserve(x.target);}});},{threshold:.25});
-vidObs.observe(vid);
-
-/* Draggable floating action buttons — each icon moves independently, free repositioning during the visit, always resets to its default corner spot on reload/new visit (no saved position) */
-(function(){
-  const clamp=(v,min,max)=>Math.min(Math.max(v,min),max);
-
-  function makeDraggable(el){
-    let sx=0,sy=0,startLeft=0,startTop=0,dragging=false,moved=false;
-
-    el.addEventListener('pointerdown',e=>{
-      if(e.pointerType==='mouse'&&e.button!==0) return;
-      e.preventDefault();
-      const r=el.getBoundingClientRect();
-      sx=e.clientX;sy=e.clientY;startLeft=r.left;startTop=r.top;
-      dragging=true;moved=false;
-      el.setPointerCapture(e.pointerId);
-    });
-
-    el.addEventListener('pointermove',e=>{
-      if(!dragging) return;
-      const dx=e.clientX-sx,dy=e.clientY-sy;
-      if(!moved&&Math.hypot(dx,dy)>6){
-        moved=true;
-        el.classList.add('dragging');
-        el.style.position='fixed';el.style.zIndex='998';
-        el.style.right='';el.style.bottom='';
-        el.style.left=startLeft+'px';el.style.top=startTop+'px';
-      }
-      if(moved){
-        const w=el.offsetWidth,h=el.offsetHeight;
-        el.style.left=clamp(startLeft+dx,4,window.innerWidth-w-4)+'px';
-        el.style.top=clamp(startTop+dy,4,window.innerHeight-h-4)+'px';
-      }
-    });
-
-    function endDrag(e){
-      if(!dragging) return;
-      dragging=false;
-      el.classList.remove('dragging');
-      if(moved){
-        const block=ev=>{ev.preventDefault();ev.stopPropagation();};
-        el.addEventListener('click',block,{once:true,capture:true});
-      }
-      try{el.releasePointerCapture(e.pointerId);}catch(_){}
-    }
-    el.addEventListener('pointerup',endDrag);
-    el.addEventListener('pointercancel',endDrag);
-
-    window.addEventListener('resize',()=>{
-      if(!el.style.left) return;
-      const w=el.offsetWidth,h=el.offsetHeight;
-      el.style.left=clamp(parseFloat(el.style.left),4,window.innerWidth-w-4)+'px';
-      el.style.top=clamp(parseFloat(el.style.top),4,window.innerHeight-h-4)+'px';
-    });
-  }
-
-  document.querySelectorAll('.fbtn').forEach(makeDraggable);
-})();
-</script>
+<script src="site.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

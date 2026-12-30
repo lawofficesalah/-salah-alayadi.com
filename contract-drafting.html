@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<script src="head.js"></script>
 <title>صياغة ومراجعة العقود القانونية | مكتب المحامي صلاح العياضي</title>
 <meta name="description" content="دليل تعريفي حول صياغة ومراجعة العقود التجارية والمدنية وعقود العمل بالمملكة العربية السعودية — مكتب المحامي صلاح العياضي، المدينة المنورة"/>
 <link rel="canonical" href="https://salah-alayadi.com/contract-drafting.html"/>
@@ -52,8 +53,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700&display=block" rel="stylesheet"/>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="base.css"/>
 <link rel="stylesheet" href="article.css"/>
 </head>
 <body>
@@ -67,7 +71,7 @@
     <div class="hdr-actions">
       <a href="index.html" class="back-lnk"><i class="fas fa-house"></i><span class="ar-text">الرئيسية</span><span class="en-text">Home</span></a>
       <button class="btn-icon" id="themeBtn" aria-label="تبديل المظهر"><i class="fas fa-moon" id="themeIco"></i></button>
-      <button class="btn-icon btn-lang" id="langBtn"><i class="fas fa-globe"></i><span id="langLbl">EN</span></button>
+      <button class="btn-icon btn-lang" id="langBtn"><i class="fas fa-globe"></i><span class="ar-text">EN</span><span class="en-text">AR</span></button>
     </div>
   </nav>
 </header>
@@ -164,24 +168,9 @@
 </main>
 
 <footer>
-  <p><span class="ar-text">© <span class="cyear">2025</span> مكتب المحامي صلاح العياضي.</span><span class="en-text">© <span class="cyear">2025</span> Salah Aleadhi Law Office.</span> <a href="index.html"><span class="ar-text">العودة للرئيسية</span><span class="en-text">Back to Home</span></a></p>
+  <p><span class="ar-text">© <span class="cyear">2026</span> مكتب المحامي صلاح العياضي.</span><span class="en-text">© <span class="cyear">2026</span> Salah Aleadhi Law Office.</span> <a href="index.html"><span class="ar-text">العودة للرئيسية</span><span class="en-text">Back to Home</span></a></p>
 </footer>
 
-<script>
-const html=document.documentElement;
-const themeBtn=document.getElementById('themeBtn');
-const themeIco=document.getElementById('themeIco');
-function applyTheme(t){t==='dark'?html.setAttribute('data-theme','dark'):html.removeAttribute('data-theme');themeIco.className=t==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('theme',t)}
-applyTheme(localStorage.getItem('theme')||'light');
-themeBtn.addEventListener('click',()=>applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
-
-const langBtn=document.getElementById('langBtn');
-const langLbl=document.getElementById('langLbl');
-let lang=localStorage.getItem('lang')||'ar';
-function applyLang(l){html.setAttribute('lang',l);html.setAttribute('dir',l==='ar'?'rtl':'ltr');langLbl.textContent=l==='ar'?'EN':'AR';lang=l;localStorage.setItem('lang',l)}
-applyLang(lang);
-langBtn.addEventListener('click',()=>applyLang(lang==='ar'?'en':'ar'));
-document.querySelectorAll('.cyear').forEach(el=>el.textContent=new Date().getFullYear());
-</script>
+<script src="site.js"></script>
 </body>
 </html>

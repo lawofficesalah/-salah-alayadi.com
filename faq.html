@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<script src="head.js"></script>
 <title>الأسئلة الشائعة | مكتب المحامي صلاح العياضي</title>
 <meta name="description" content="أسئلة شائعة وإجابات عامة في القضايا العمالية والأحوال الشخصية والشركات والجنائية والعقارات وصياغة العقود والتحكيم — مكتب المحامي صلاح العياضي، المدينة المنورة"/>
 <link rel="canonical" href="https://salah-alayadi.com/faq.html"/>
@@ -318,8 +319,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Inter:wght@300;400;500;600;700&display=block" rel="stylesheet"/>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="base.css"/>
 <link rel="stylesheet" href="article.css"/>
 <style>
 .container{max-width:900px}
@@ -335,7 +339,7 @@
 .chip i{color:var(--p);font-size:12px}
 .chip em{font-style:normal;font-size:11.5px;color:var(--tx3)}
 .chip:hover{border-color:var(--p)}
-.chip.active{background:linear-gradient(135deg,var(--p),var(--pd));border-color:transparent;color:#fff}
+.chip.active{background:var(--grad);border-color:transparent;color:#fff}
 .chip.active i,.chip.active em{color:rgba(255,255,255,.85)}
 .faq-group{margin-bottom:34px}
 .faq-group h2{font-size:18px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
@@ -365,7 +369,7 @@
     <div class="hdr-actions">
       <a href="index.html" class="back-lnk"><i class="fas fa-house"></i><span class="ar-text">الرئيسية</span><span class="en-text">Home</span></a>
       <button class="btn-icon" id="themeBtn" aria-label="تبديل المظهر"><i class="fas fa-moon" id="themeIco"></i></button>
-      <button class="btn-icon btn-lang" id="langBtn"><i class="fas fa-globe"></i><span id="langLbl">EN</span></button>
+      <button class="btn-icon btn-lang" id="langBtn"><i class="fas fa-globe"></i><span class="ar-text">EN</span><span class="en-text">AR</span></button>
     </div>
   </nav>
 </header>
@@ -376,7 +380,7 @@
     <h1><span class="ar-text">الأسئلة الشائعة في مجالات عمل المكتب</span><span class="en-text">Frequently Asked Questions Across Our Practice Areas</span></h1>
     <p><span class="ar-text">إجابات عامة ومبسّطة عن أبرز ما يسأل عنه العملاء، تشرح المسار والإجراءات ولا تتناول وقائع أو نتائج أي قضية بعينها.</span><span class="en-text">General, simplified answers to what clients ask most, explaining the process and procedures without addressing the facts or outcome of any specific case.</span></p>
     <div class="faq-tools">
-      <div class="search"><i class="fas fa-magnifying-glass"></i><input id="q" type="search" autocomplete="off" aria-label="بحث" placeholder="ابحث في الأسئلة…"/></div>
+      <div class="search"><i class="fas fa-magnifying-glass"></i><input id="q" type="search" autocomplete="off" aria-label="بحث" placeholder="ابحث في الأسئلة…" data-ph-ar="ابحث في الأسئلة…" data-ph-en="Search the questions…"/></div>
       <div class="chips" id="chips">
       <button class="chip active" data-cat="all" type="button"><span class="ar-text">الكل</span><span class="en-text">All</span> <em>35</em></button>
       <button class="chip" data-cat="general" type="button"><i class="fas fa-circle-info"></i><span class="ar-text">عام</span><span class="en-text">General</span> <em>5</em></button>
@@ -584,25 +588,12 @@
 </main>
 
 <footer>
-  <p><span class="ar-text">© <span class="cyear">2025</span> مكتب المحامي صلاح العياضي.</span><span class="en-text">© <span class="cyear">2025</span> Salah Aleadhi Law Office.</span> <a href="index.html"><span class="ar-text">العودة للرئيسية</span><span class="en-text">Back to Home</span></a></p>
+  <p><span class="ar-text">© <span class="cyear">2026</span> مكتب المحامي صلاح العياضي.</span><span class="en-text">© <span class="cyear">2026</span> Salah Aleadhi Law Office.</span> <a href="index.html"><span class="ar-text">العودة للرئيسية</span><span class="en-text">Back to Home</span></a></p>
 </footer>
 
+<script src="site.js"></script>
 <script>
-const html=document.documentElement;
-const themeBtn=document.getElementById('themeBtn');
-const themeIco=document.getElementById('themeIco');
-function applyTheme(t){t==='dark'?html.setAttribute('data-theme','dark'):html.removeAttribute('data-theme');themeIco.className=t==='dark'?'fas fa-sun':'fas fa-moon';localStorage.setItem('theme',t)}
-applyTheme(localStorage.getItem('theme')||'light');
-themeBtn.addEventListener('click',()=>applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
-
-const langBtn=document.getElementById('langBtn');
-const langLbl=document.getElementById('langLbl');
 const searchBox=document.getElementById('q');
-let lang=localStorage.getItem('lang')||'ar';
-function applyLang(l){html.setAttribute('lang',l);html.setAttribute('dir',l==='ar'?'rtl':'ltr');langLbl.textContent=l==='ar'?'EN':'AR';searchBox.placeholder=l==='ar'?'ابحث في الأسئلة…':'Search the questions…';lang=l;localStorage.setItem('lang',l)}
-applyLang(lang);
-langBtn.addEventListener('click',()=>applyLang(lang==='ar'?'en':'ar'));
-document.querySelectorAll('.cyear').forEach(el=>el.textContent=new Date().getFullYear());
 
 /* Filter by category chip + search text */
 let cat='all';

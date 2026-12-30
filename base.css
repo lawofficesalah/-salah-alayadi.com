@@ -1,0 +1,40 @@
+/* Shared by every page: colours, reset, language/theme switching, common controls */
+:root{
+  --p:#775C72; --pl:#9A7A95; --pd:#5A4358;
+  --nv:#1A0F18; --nv2:#261622;
+  --bg:#F7F3F6; --bg2:#FFFFFF; --card:#FFFFFF;
+  --tx:#1A0F18; --tx2:#4A3A47; --tx3:#8A7A87;
+  --br:#EAE0E8; --shp:rgba(119,92,114,.25);
+  --grad:linear-gradient(135deg,var(--p),var(--pd));
+  --ease:all .3s cubic-bezier(.4,0,.2,1);
+  --r:10px; --rl:18px;
+  --font:'Tajawal',sans-serif;
+}
+html[lang="en"]{--font:'Inter',sans-serif}
+[data-theme="dark"]{
+  --nv:#090909; --nv2:#101010;
+  --bg:#0C0C0C; --bg2:#131313; --card:#191919;
+  --tx:#E4E4E4; --tx2:#949494; --tx3:#565656;
+  --br:#252525; --shp:rgba(119,92,114,.32);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}
+
+/* Language: only the active one is shown */
+html[lang="ar"] .en-text,html[lang="ar"] .en-block,
+html[lang="en"] .ar-text,html[lang="en"] .ar-block{display:none!important}
+
+/* Icons that follow the theme and direction without waiting for JS */
+[data-theme="dark"] #themeIco::before{content:"\f185"}
+html[dir="ltr"] .flip{transform:scaleX(-1)}
+
+.container{margin:0 auto;padding:0 24px}
+.logo{display:flex;align-items:center;gap:10px}
+.btn-icon{width:36px;height:36px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;transition:var(--ease)}
+.btn-icon:hover{border-color:var(--pl);color:var(--pl)}
+.btn-icon.btn-lang{width:auto;padding:0 12px;gap:5px;font-size:14px;font-weight:600}
+.bm,.bo{display:inline-flex;align-items:center;gap:8px;border-radius:10px}
+.bm{background:var(--grad);color:#fff;border:none;font-weight:700;cursor:pointer}
