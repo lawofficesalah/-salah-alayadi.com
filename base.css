@@ -1,4 +1,13 @@
 /* Shared by every page: colours, reset, language/theme switching, common controls */
+/* Site fonts: Thmanyah Sans for text, Thmanyah Serif Display for headings */
+@font-face{font-family:'Thmanyah Sans';font-weight:300;font-display:block;src:url(fonts/thmanyahsans-Light.woff2) format('woff2')}
+@font-face{font-family:'Thmanyah Sans';font-weight:400;font-display:block;src:url(fonts/thmanyahsans-Regular.woff2) format('woff2')}
+@font-face{font-family:'Thmanyah Sans';font-weight:500;font-display:block;src:url(fonts/thmanyahsans-Medium.woff2) format('woff2')}
+@font-face{font-family:'Thmanyah Sans';font-weight:700;font-display:block;src:url(fonts/thmanyahsans-Bold.woff2) format('woff2')}
+@font-face{font-family:'Thmanyah Sans';font-weight:900;font-display:block;src:url(fonts/thmanyahsans-Black.woff2) format('woff2')}
+@font-face{font-family:'Thmanyah Serif Display';font-weight:700;font-display:block;src:url(fonts/thmanyahserifdisplay-Bold.woff2) format('woff2')}
+@font-face{font-family:'Thmanyah Serif Display';font-weight:900;font-display:block;src:url(fonts/thmanyahserifdisplay-Black.woff2) format('woff2')}
+
 :root{
   --p:#775C72; --pl:#9A7A95; --pd:#5A4358;
   --nv:#1A0F18; --nv2:#261622;
@@ -8,9 +17,9 @@
   --grad:linear-gradient(135deg,var(--p),var(--pd));
   --ease:all .3s cubic-bezier(.4,0,.2,1);
   --r:10px; --rl:18px;
-  --font:'Tajawal',sans-serif;
+  --font:'Thmanyah Sans',sans-serif;
+  --font-h:'Thmanyah Serif Display',serif;
 }
-html[lang="en"]{--font:'Inter',sans-serif}
 [data-theme="dark"]{
   --nv:#090909; --nv2:#101010;
   --bg:#0C0C0C; --bg2:#131313; --card:#191919;
@@ -21,6 +30,7 @@ html[lang="en"]{--font:'Inter',sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);background:var(--bg);color:var(--tx);transition:background .3s,color .3s}
+h1,h2,h3,h4,.mad-title{font-family:var(--font-h)}
 a{text-decoration:none;color:inherit}
 
 /* Language: only the active one is shown */
